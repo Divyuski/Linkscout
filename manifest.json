@@ -1,0 +1,33 @@
+
+{
+  "manifest_version": 3,
+  "name": "Linkscout",
+  "version": "1.0",
+  "description": "Detect potentially suspicious URLs using machine learning.",
+
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1:8000/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Linkscout URL Checker"
+  }
+}
